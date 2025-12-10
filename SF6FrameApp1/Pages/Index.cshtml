@@ -1,0 +1,36 @@
+﻿@page
+@model IndexModel
+@{
+    ViewData["Title"] = "フレームデータ";
+}
+
+<div class="text-center">
+    <h1 class="display-4">ストリートファイター6 フレームデータ</h1>
+
+    <form method="post">
+        <div>
+            <label>攻撃側</label>
+            <select asp-for="SelectedCharacterName" asp-items="@(new SelectList(Model.Characters))"></select>
+            <button type="submit" asp-page-handler="LoadMoves">技を読み込む</button>
+        </div>
+        <br />
+        <div>
+            <label>防御側</label>
+            <select asp-for="SelectedOpponentName" asp-items="@(new SelectList(Model.Characters))"></select>
+        </div>
+        <br />
+        <div>
+            <label>技名</label>
+            <select asp-for="SelectedMoveName" asp-items="@(new SelectList(Model.Moves))"></select>
+        </div>
+        <br />
+        <button type="submit" asp-page-handler="Calculate">計算する</button>
+    </form>
+
+    <br />
+    <div>
+        <p>ヒット有利/不利: @Model.HitResult</p>
+        <p>ガード有利/不利: @Model.BlockResult</p>
+        <p>確定反撃: @Model.PunishMessage</p>
+    </div>
+</div>
